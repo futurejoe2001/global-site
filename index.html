@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="一个会根据访问者所在国家自动展示不同内容的网站，支持二维码扫码访问。" />
+  <title>环球欢迎页 · 按国家展示内容</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <main class="wrap">
+    <!-- 顶部：国家/地区选择器 -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-globe">🌍</span>
+        <span class="brand-name">环球欢迎页</span>
+      </div>
+      <div class="selector">
+        <label for="countrySelect">查看国家/地区：</label>
+        <select id="countrySelect" aria-label="选择国家或地区"></select>
+        <span id="detectSource" class="detect-source" role="status">正在检测…</span>
+      </div>
+    </header>
+
+    <!-- 英雄区：根据国家的问候 -->
+    <section class="hero card">
+      <div id="flag" class="flag" role="img" aria-label="国旗">🌍</div>
+      <h1 id="greeting" class="greeting">Hello</h1>
+      <p id="welcome" class="welcome">Welcome to our website!</p>
+      <p id="countryName" class="country-name"></p>
+    </section>
+
+    <!-- 信息卡：该国家的本地化信息 -->
+    <section class="grid">
+      <div class="card info-card">
+        <h2>📍 基本信息</h2>
+        <dl class="info-list">
+          <div><dt>首都</dt><dd id="cap">—</dd></div>
+          <div><dt>货币</dt><dd id="currency">—</dd></div>
+          <div><dt>语言</dt><dd id="languages">—</dd></div>
+          <div><dt>时区</dt><dd id="timezone">—</dd></div>
+          <div><dt>当地时间</dt><dd id="localtime" class="clock">—</dd></div>
+        </dl>
+      </div>
+
+      <div class="card info-card">
+        <h2>💡 本地小知识</h2>
+        <p id="fact" class="fact">—</p>
+        <h2 style="margin-top:1.2rem">🕒 到访提示</h2>
+        <p id="tip" class="fact">—</p>
+      </div>
+    </section>
+
+    <!-- 二维码区 -->
+    <section class="card qr-card">
+      <h2>📱 扫码访问本站</h2>
+      <p class="qr-hint">用手机相机或微信扫描二维码即可打开本网站。二维码内容指向下方网址。</p>
+      <div class="qr-body">
+        <div class="qr-canvas-wrap">
+          <canvas id="qrCanvas" width="280" height="280" aria-label="二维码"></canvas>
+        </div>
+        <div class="qr-controls">
+          <label for="qrUrl">二维码指向的网址：</label>
+          <div class="qr-url-row">
+            <input id="qrUrl" type="url" spellcheck="false" placeholder="https://your-site.example.com" />
+            <button id="useCurrentUrl" class="btn" type="button">用当前地址</button>
+          </div>
+          <p id="qrText" class="qr-text">—</p>
+          <div class="qr-actions">
+            <button id="downloadQR" class="btn btn-primary" type="button">⬇️ 下载二维码 (PNG)</button>
+            <button id="copyUrl" class="btn" type="button">📋 复制网址</button>
+          </div>
+          <p class="qr-note">提示：部署到公网后，点「用当前地址」即可让二维码指向真实网址；本地 file:// 打开时二维码指向本机路径，扫码仅供预览。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>本网站为静态页面，可根据访问者 IP 自动定位国家并展示对应内容；也可用上方下拉框手动切换预览。</p>
+    </footer>
+  </main>
+
+  <!-- 二维码生成库（本地引入，离线可用） -->
+  <script src="assets/js/qrcode.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
