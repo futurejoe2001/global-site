@@ -45,6 +45,20 @@ const DEFAULT_DATA = {
   tip:'用页面上方的下拉框选择国家，可查看对应的本地化内容。',
 };
 
+/* ---------- 设备/认证标签（按国家展示，仅配置的国家可见） ---------- */
+const CERT_LABELS = {
+  CN: {
+    img: 'assets/img/huawei-rru-label.jpg',
+    title: '📟 华为 RRU 设备标签',
+    desc: '华为 RRU（Remote Radio Unit，射频拉远单元）机身上附带的设备标签（铭牌），印有型号、序列号、条码等信息。',
+  },
+  US: {
+    img: 'assets/img/nbtc-class-b.png',
+    title: '🇹🇭 泰国 NBTC Class B 佛头标',
+    desc: '泰国 NBTC（国家广播和电信委员会）对 Class B 电信设备的认证标志，行业内俗称“佛头标”。',
+  },
+};
+
 /* ---------- 工具函数 ---------- */
 const $ = (id) => document.getElementById(id);
 const SESSION_KEY = 'global-site:manual-country';
@@ -126,6 +140,18 @@ function renderCountry(code, sourceText, detectedName) {
   $('tip').textContent = data.tip;
   $('detectSource').textContent = sourceText || '';
   startClock(data.timezone);
+
+  // 设备/认证标签：仅 CN/US 等配置过的国家显示
+  const cert = CERT_LABELS[code];
+  const certCard = $('certCard');
+  if (cert) {
+    certCard.hidden = false;
+    $('certTitle').textContent = cert.title;
+    $('certDesc').textContent = cert.desc;
+    $('certImg').src = cert.img;
+  } else {
+    certCard.hidden = true;
+  }
 }
 
 /* ---------- 二维码 ---------- */

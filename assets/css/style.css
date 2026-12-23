@@ -92,6 +92,16 @@ select#countrySelect:focus { border-color: var(--accent); }
 .clock { color: var(--good); font-variant-numeric: tabular-nums; }
 .fact { margin: 0; color: var(--text); }
 
+/* 设备/认证标签区 */
+.label-card { margin-bottom: 22px; }
+.label-card h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.label-card .fact { margin-bottom: 16px; }
+.label-img-wrap {
+  display: flex; justify-content: center;
+  background: #f5f7fb; padding: 16px; border-radius: 14px;
+}
+.label-img-wrap img { max-width: 100%; height: auto; }
+
 /* 二维码区 */
 .qr-card { margin-bottom: 22px; }
 .qr-card h2 { margin: 0 0 8px; font-size: 1.2rem; }
