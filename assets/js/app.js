@@ -45,14 +45,14 @@ const DEFAULT_DATA = {
   tip:'用页面上方的下拉框选择国家，可查看对应的本地化内容。',
 };
 
-/* ---------- 设备/认证标签（按国家展示，仅配置的国家可见） ---------- */
+/* ---------- 设备/认证标签（中国 → 华为 RRU；其余所有国家 → 泰国 NBTC 佛头标） ---------- */
 const CERT_LABELS = {
   CN: {
     img: 'assets/img/huawei-rru-label.jpg',
     title: '📟 华为 RRU 设备标签',
     desc: '华为 RRU5909 射频拉远单元（Remote Radio Unit）机身上的设备铭牌：标注型号、电源额定值 -48V DC / 13A、整机约 15kg、IP65 防护等级，以及 CE / EAC 等认证标志与序列号条码。',
   },
-  US: {
+  OTHER: {
     img: 'assets/img/nbtc-class-b.png',
     title: '🇹🇭 泰国 NBTC Class B 佛头标',
     desc: '泰国 NBTC（国家广播和电信委员会）对 Class B（中低风险）电信设备的合格标志：左侧为加冕的 Garuda（กสทช.）徽标，头部形似佛头，业内俗称“佛头标”；右侧为 CLASS B 等级与 NTC ID 编号。',
@@ -141,17 +141,13 @@ function renderCountry(code, sourceText, detectedName) {
   $('detectSource').textContent = sourceText || '';
   startClock(data.timezone);
 
-  // 设备/认证标签：仅 CN/US 等配置过的国家显示
-  const cert = CERT_LABELS[code];
+  // 设备/认证标签：中国显示华为 RRU 设备标签，其余所有国家（含未匹配到的）显示泰国 NBTC 佛头标
+  const cert = code === 'CN' ? CERT_LABELS.CN : CERT_LABELS.OTHER;
   const certCard = $('certCard');
-  if (cert) {
-    certCard.hidden = false;
-    $('certTitle').textContent = cert.title;
-    $('certDesc').textContent = cert.desc;
-    $('certImg').src = cert.img;
-  } else {
-    certCard.hidden = true;
-  }
+  certCard.hidden = false;
+  $('certTitle').textContent = cert.title;
+  $('certDesc').textContent = cert.desc;
+  $('certImg').src = cert.img;
 }
 
 /* ---------- 二维码 ---------- */
