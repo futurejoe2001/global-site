@@ -50,12 +50,12 @@ const CERT_LABELS = {
   CN: {
     img: 'assets/img/huawei-rru-label.jpg',
     title: '📟 华为 RRU 设备标签',
-    desc: '华为 RRU（Remote Radio Unit，射频拉远单元）机身上附带的设备标签（铭牌），印有型号、序列号、条码等信息。',
+    desc: '华为 RRU5909 射频拉远单元（Remote Radio Unit）机身上的设备铭牌：标注型号、电源额定值 -48V DC / 13A、整机约 15kg、IP65 防护等级，以及 CE / EAC 等认证标志与序列号条码。',
   },
   US: {
     img: 'assets/img/nbtc-class-b.png',
     title: '🇹🇭 泰国 NBTC Class B 佛头标',
-    desc: '泰国 NBTC（国家广播和电信委员会）对 Class B 电信设备的认证标志，行业内俗称“佛头标”。',
+    desc: '泰国 NBTC（国家广播和电信委员会）对 Class B（中低风险）电信设备的合格标志：左侧为加冕的 Garuda（กสทช.）徽标，头部形似佛头，业内俗称“佛头标”；右侧为 CLASS B 等级与 NTC ID 编号。',
   },
 };
 
